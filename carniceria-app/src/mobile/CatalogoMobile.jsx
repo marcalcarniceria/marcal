@@ -18,9 +18,9 @@ import './mobile.css'
 // Estas imágenes ya traen el título dibujado: sub es solo su texto alternativo.
 // ancho/alto: tamaño real, para reservar el lugar antes de que cargue.
 const CATEGORIAS = {
-  carniceria: { titulo: 'Carnicería', sub: 'Carne fresca, de primera calidad.', img: '/images/carniceria.png', ancho: 1361, alto: 1046, color: '#a8241d' },
-  verduleria: { titulo: 'Verdulería', sub: 'Frutas y verduras frescas, directo del campo.', img: '/images/verduelria.png', ancho: 1443, alto: 1090, color: '#2c6e2f' },
-  mas_productos: { titulo: 'Más productos', sub: 'Todo lo que necesitás, en un solo lugar.', img: '/images/mas-productos.png', ancho: 1444, alto: 1089, color: '#7a3b12' },
+  carniceria: { titulo: 'Carnicería', sub: 'Carne fresca, de primera calidad.', img: '/images/carniceria-mobile.webp', ancho: 1361, alto: 1046, color: '#a8241d' },
+  verduleria: { titulo: 'Verdulería', sub: 'Frutas y verduras frescas, directo del campo.', img: '/images/verduelria-mobile.webp', ancho: 1443, alto: 1090, color: '#2c6e2f' },
+  mas_productos: { titulo: 'Más productos', sub: 'Todo lo que necesitás, en un solo lugar.', img: '/images/mas-productos-mobile.webp', ancho: 1444, alto: 1089, color: '#7a3b12' },
 }
 
 // combos.jpg es solo fondo: el título va en HTML, igual que en compu.
@@ -148,7 +148,7 @@ function TarjetaProducto({ vm, onAbrir, onAgregar, onCambiarCantidad }) {
         {vm.imagen ? (
           <img src={vm.imagen} alt={vm.nombre} loading="lazy" />
         ) : (
-          <img className="mob-card-imagen-vacia" src="/images/logo-marcal.png" alt="" loading="lazy" />
+          <img className="mob-card-imagen-vacia" src="/images/logo-marcal-chico.webp" alt="" loading="lazy" />
         )}
         {vm.precioViejo && <span className="mob-badge-oferta">OFERTA</span>}
       </button>
@@ -292,7 +292,7 @@ export function CatalogoMobile() {
 
         <div className="tienda-navbar">
           <Link to="/tienda" className="tienda-logo">
-            <img src="/images/logo-marcal.png" alt="Mar-Cal" className="tienda-logo-img" />
+            <img src="/images/logo-marcal-header.webp" alt="Mar-Cal" className="tienda-logo-img" />
             <span className="tienda-logo-texto">
               <small>Carnicería y Verdulería</small>
             </span>

@@ -16,7 +16,7 @@ function VistaLogin({ onRegistrarse }) {
   return (
     <>
       <div className="mob-login-intro">
-        <img src="/images/logo-marcal.png" alt="" className="mob-login-logo" />
+        <img src="/images/logo-marcal-chico.webp" alt="" className="mob-login-logo" />
         <div className="mob-titulo">Iniciar sesión</div>
         <p>Entrá para ver tus pedidos y comprar más rápido.</p>
       </div>

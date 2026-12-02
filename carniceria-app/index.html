@@ -11,6 +11,11 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <!-- Primer slide del hero (el que se ve en el segundo 0 del fundido):
+         mismo corte de 768px que usa el CSS de la tienda para separar
+         compu de mobile. -->
+    <link rel="preload" as="image" href="/images/1.webp" media="(min-width: 769px)" />
+    <link rel="preload" as="image" href="/images/1-mobile.webp" media="(max-width: 768px)" />
   </head>
   <body>
     <div id="root"></div>

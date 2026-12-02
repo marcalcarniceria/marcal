@@ -38,7 +38,7 @@ export function CarritoMobile() {
                   {item.imagen_url ? (
                     <img src={item.imagen_url} alt={item.producto_nombre} />
                   ) : (
-                    <img className="mob-cart-linea-imagen-vacia" src="/images/logo-marcal.png" alt="" />
+                    <img className="mob-cart-linea-imagen-vacia" src="/images/logo-marcal-chico.webp" alt="" />
                   )}
                 </div>
                 <div className="mob-cart-linea-info">

@@ -79,7 +79,7 @@ export function Tienda() {
 
       <SobreMarCal />
 
-      <div className="tienda-resenas" style={{ backgroundImage: "url('/images/2.png')" }}>
+      <div className="tienda-resenas" style={{ backgroundImage: "url('/images/2.webp')" }}>
         <div className="tienda-resenas-overlay" />
         <div className="tienda-resenas-inner">
           <h2>Lo que dicen nuestros clientes</h2>
@@ -147,7 +147,7 @@ export function Tienda() {
               <CategoriaBloque
                 id="seccion-carniceria"
                 tono="carniceria"
-                imagen="/images/carniceria.png"
+                imagen="/images/carniceria.webp"
                 alt="Carnicería: carne fresca, de primera calidad"
                 tituloModal="Carnicería"
                 productos={productos.filter((p) => p.categoria === 'carniceria')}
@@ -156,7 +156,7 @@ export function Tienda() {
               <CategoriaBloque
                 id="seccion-verduleria"
                 tono="verduleria"
-                imagen="/images/verduelria.png"
+                imagen="/images/verduelria.webp"
                 alt="Verdulería: frutas y verduras frescas, directo del campo"
                 tituloModal="Verdulería"
                 productos={productos.filter((p) => p.categoria === 'verduleria')}
@@ -165,7 +165,7 @@ export function Tienda() {
               <CategoriaBloque
                 id="seccion-mas-productos"
                 tono="mas-productos"
-                imagen="/images/mas-productos.png"
+                imagen="/images/mas-productos.webp"
                 alt="Más Productos: todo lo que necesitás, en un solo lugar"
                 tituloModal="Más productos"
                 productos={productos.filter((p) => p.categoria === 'mas_productos')}
