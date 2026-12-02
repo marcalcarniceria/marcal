@@ -579,6 +579,7 @@
 .tienda-vertodos-body {
   margin-top: 1.25rem;
   overflow-y: auto;
+  overflow-x: hidden;
   flex: 1;
 }
 
@@ -597,12 +598,6 @@
 @media (min-width: 1024px) {
   .tienda-vertodos-grid {
     grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-@media (min-width: 1440px) {
-  .tienda-vertodos-grid {
-    grid-template-columns: repeat(5, 1fr);
   }
 }
 
@@ -655,6 +650,7 @@
 .tienda-hero-slide {
   position: absolute;
   inset: 0;
+  background-image: var(--hero-bg);
   background-size: cover;
   opacity: 0;
   animation: tienda-hero-fundido 18s linear infinite;
@@ -2319,6 +2315,12 @@
    llegan nunca a la versión de compu.
    ===================================================================== */
 @media (max-width: 768px) {
+  /* Mismas fotos, versión más liviana generada para el ancho real de
+     pantalla en mobile (ver comentario en TiendaHero.jsx). */
+  .tienda-hero-slide {
+    background-image: var(--hero-bg-mobile);
+  }
+
   .tienda {
     --alto-topbar: 1.5rem;
     --alto-navbar: 4rem;

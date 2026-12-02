@@ -69,7 +69,7 @@ export function TiendaHeader() {
 
         <div className="tienda-navbar">
           <Link to="/tienda" className="tienda-logo">
-            <img src="/images/logo-marcal.png" alt="Mar-Cal" className="tienda-logo-img" />
+            <img src="/images/logo-marcal-header.webp" alt="Mar-Cal" className="tienda-logo-img" />
             <span className="tienda-logo-texto">
               <small>Carnicería y Verdulería</small>
             </span>

@@ -1,17 +1,25 @@
 import { supabase } from '../supabaseClient'
 
-const MAX_BYTES = 2 * 1024 * 1024
+const MAX_BYTES = 10 * 1024 * 1024
 const TIPOS_VALIDOS = ['image/jpeg', 'image/png', 'image/webp']
+const LADO_MAXIMO = 1000
+const CALIDAD_WEBP = 0.8
+const CALIDAD_WEBP_REINTENTO = 0.6
+const CALIDAD_JPEG = 0.85
+const CALIDAD_JPEG_REINTENTO = 0.65
+const PESO_OBJETIVO = 400 * 1024
 
 // Valida ANTES de intentar subir nada -- el input ya filtra con accept,
 // pero accept es solo una sugerencia del selector de archivos, no una
 // garantía (el usuario puede forzar otro tipo), así que se revisa igual acá.
+// El límite es sobre el archivo ORIGINAL elegido, no sobre lo que se termina
+// subiendo (eso se comprime antes de subir, ver comprimirImagen).
 export function validarImagen(file) {
   if (!TIPOS_VALIDOS.includes(file.type)) {
     return 'Formato no permitido. Usá una imagen JPG, PNG o WEBP.'
   }
   if (file.size > MAX_BYTES) {
-    return 'La imagen es muy pesada, probá con una más chica (máximo 2 MB).'
+    return 'La imagen es muy pesada, probá con una más chica (máximo 10 MB).'
   }
   return null
 }
@@ -33,16 +41,78 @@ function pathDesdeUrlImagen(url) {
   return i === -1 ? null : url.slice(i + marca.length)
 }
 
+// Dibuja el bitmap (ya orientado según el EXIF) en un canvas nuevo,
+// redimensionado para que el lado más largo no supere LADO_MAXIMO -- nunca
+// agranda una imagen más chica que eso. fondoBlanco es para el fallback a
+// JPEG: ese formato no tiene canal alfa, así que sin esto lo transparente
+// del original quedaría negro.
+function dibujarEnCanvas(bitmap, fondoBlanco) {
+  const escala = Math.min(1, LADO_MAXIMO / Math.max(bitmap.width, bitmap.height))
+  const ancho = Math.round(bitmap.width * escala)
+  const alto = Math.round(bitmap.height * escala)
+  const canvas = document.createElement('canvas')
+  canvas.width = ancho
+  canvas.height = alto
+  const ctx = canvas.getContext('2d')
+  if (fondoBlanco) {
+    ctx.fillStyle = '#fff'
+    ctx.fillRect(0, 0, ancho, alto)
+  }
+  ctx.drawImage(bitmap, 0, 0, ancho, alto)
+  return canvas
+}
+
+function aBlob(canvas, tipo, calidad) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('toBlob devolvió null'))), tipo, calidad)
+  })
+}
+
+// Comprime en el navegador antes de subir: respeta la orientación EXIF de
+// las fotos de celular (createImageBitmap con imageOrientation: 'from-image'),
+// baja al lado máximo definido arriba y convierte a WebP. Si el navegador no
+// devuelve realmente WebP (algunos no lo soportan en toBlob), cae a JPEG con
+// fondo blanco. Si el resultado sigue pesando más de lo esperado, reintenta
+// una vez con menos calidad. Si cualquier paso falla, devuelve null -- el
+// llamador sube el archivo original tal cual, sin romper el flujo.
+async function comprimirImagen(file) {
+  try {
+    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' })
+
+    let blob = await aBlob(dibujarEnCanvas(bitmap, false), 'image/webp', CALIDAD_WEBP)
+    let ext = 'webp'
+
+    if (blob.type !== 'image/webp') {
+      blob = await aBlob(dibujarEnCanvas(bitmap, true), 'image/jpeg', CALIDAD_JPEG)
+      ext = 'jpg'
+    }
+
+    if (blob.size > PESO_OBJETIVO) {
+      const calidadReintento = ext === 'webp' ? CALIDAD_WEBP_REINTENTO : CALIDAD_JPEG_REINTENTO
+      blob = await aBlob(dibujarEnCanvas(bitmap, ext === 'jpg'), blob.type, calidadReintento)
+    }
+
+    bitmap.close()
+    return { blob, ext }
+  } catch {
+    return null
+  }
+}
+
 // `prefijo` distingue de qué entidad es la imagen dentro del mismo bucket
 // (ej: id del producto o "combo-<id>") -- solo afecta el nombre de
 // archivo, no los permisos (la policy de Storage es por bucket, no por
 // prefijo).
 export async function subirImagen(prefijo, file) {
-  const ext = extensionDeArchivo(file)
+  const comprimida = await comprimirImagen(file)
+  const archivoASubir = comprimida?.blob ?? file
+  const ext = comprimida?.ext ?? extensionDeArchivo(file)
   const path = `${prefijo}-${Date.now()}.${ext}`
 
-  const { error } = await supabase.storage.from('productos').upload(path, file, {
-    cacheControl: '3600',
+  // cacheControl largo: el nombre lleva Date.now(), así que es único y
+  // nunca hay que invalidar una caché vieja por este archivo.
+  const { error } = await supabase.storage.from('productos').upload(path, archivoASubir, {
+    cacheControl: '31536000',
     upsert: false,
   })
   if (error) throw error

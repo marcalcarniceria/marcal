@@ -6,10 +6,16 @@ import { IconChevronAbajo } from './iconos'
 // quede fuera del hero en cualquier pantalla. El 100vh - 6.5rem es la altura
 // del hero, y el 2.2 sale de la proporción 3:2 de la foto dividida por el 68%
 // que queda visible.
+// desktop/mobile: mismo archivo WebP recomprimido; en 1 y tienda-banner hay
+// además una versión más chica para mobile (el corte de 768px es el mismo
+// que usa el CSS de la tienda para separar compu de mobile). 2.png no tiene
+// versión mobile aparte porque su "tamano" depende de 100vh, no del ancho de
+// pantalla, así que una versión más chica podría quedar borrosa en celulares
+// altos.
 const HERO_SLIDES = [
-  { imagen: '/images/1.png', posicion: 'center 55%' },
-  { imagen: '/images/tienda-banner.png', posicion: 'center' },
-  { imagen: '/images/2.png', posicion: 'center bottom', tamano: 'max(100%, calc(2.2 * (100vh - 6.5rem)))' },
+  { desktop: '/images/1.webp', mobile: '/images/1-mobile.webp', posicion: 'center 55%' },
+  { desktop: '/images/tienda-banner.webp', mobile: '/images/tienda-banner-mobile.webp', posicion: 'center' },
+  { desktop: '/images/2.webp', mobile: '/images/2.webp', posicion: 'center bottom', tamano: 'max(100%, calc(2.2 * (100vh - 6.5rem)))' },
 ]
 
 function irA(id) {
@@ -22,11 +28,16 @@ export function TiendaHero({ idProductos }) {
   return (
     <div className="tienda-hero-full">
       <div className="tienda-hero-slides" aria-hidden="true">
-        {HERO_SLIDES.map(({ imagen, posicion, tamano }) => (
+        {HERO_SLIDES.map(({ desktop, mobile, posicion, tamano }) => (
           <div
-            key={imagen}
+            key={desktop}
             className="tienda-hero-slide"
-            style={{ backgroundImage: `url('${imagen}')`, backgroundPosition: posicion, backgroundSize: tamano }}
+            style={{
+              '--hero-bg': `url('${desktop}')`,
+              '--hero-bg-mobile': `url('${mobile}')`,
+              backgroundPosition: posicion,
+              backgroundSize: tamano,
+            }}
           />
         ))}
       </div>

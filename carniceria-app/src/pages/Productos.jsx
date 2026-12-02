@@ -647,7 +647,7 @@ export function Productos() {
                           <>
                             <input type="file" accept="image/*" onChange={elegirImagen} />
                             <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginTop: '0.3rem' }}>
-                              JPG, PNG o WEBP. Máximo 2 MB.
+                              JPG, PNG o WEBP. Máximo 10 MB.
                             </div>
                             {imagenError && <p className="staff-mensaje-error" style={{ marginTop: '0.3rem' }}>{imagenError}</p>}
                             {imagenAMostrar && (

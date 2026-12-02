@@ -101,7 +101,7 @@ export function ProductoDetalleMobile() {
   return (
     <div className="mob-app">
       <div className="mob-detail-hero">
-        {imagen ? <img src={imagen} alt={nombre} /> : <img className="mob-detail-hero-vacia" src="/images/logo-marcal.png" alt="" />}
+        {imagen ? <img src={imagen} alt={nombre} /> : <img className="mob-detail-hero-vacia" src="/images/logo-marcal-chico.webp" alt="" />}
         <button type="button" className="mob-detail-back" onClick={() => navigate(-1)} aria-label="Volver">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c1916" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M15 5l-7 7 7 7" />

@@ -73,7 +73,7 @@ export function ProductoCard({ producto, agregarItem, className = '' }) {
         ) : (
           <img
             className="tienda-card-imagen-placeholder"
-            src="/images/logo-marcal.png"
+            src="/images/logo-marcal-chico.webp"
             alt=""
             loading="lazy"
           />
